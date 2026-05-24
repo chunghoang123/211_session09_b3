@@ -1,13 +1,27 @@
 package org.example.b3;
 
+import org.example.b3.service.InventoryService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class B3Application {
+public class B3Application implements CommandLineRunner {
+
+    @Autowired
+    private InventoryService inventoryService;
 
     public static void main(String[] args) {
         SpringApplication.run(B3Application.class, args);
     }
 
+    @Override
+    public void run(String... args) {
+
+        inventoryService.updateStock(
+                "SP001",
+                100
+        );
+    }
 }
